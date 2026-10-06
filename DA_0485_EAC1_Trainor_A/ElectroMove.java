@@ -10,46 +10,45 @@ public class ElectroMove {
 
                 // Anem a crear la ubicació (coordenades) d'un punt de càrrega
                 System.out.println("*** CREACIÓ DE LA UBICACIÓ ***\n");
-                Coordenades c1 = new PENDENT(41.3874, 2.1686);
+                Coordenades c1 = new Coordenades(41.3874, 2.1686);
 
                 // Anem a mostrar la ubicació creada
                 System.out.println("La ubicació del punt de càrrega és: " + c1.toString() + "\n");
 
                 // Anem a crear el punt de càrrega
                 System.out.println("*** CREACIÓ DEL PUNT DE CÀRREGA ***\n");
-                PuntCarrega pc1 = new PENDENT("BCN-001", c1, 128.50, PuntCarrega.CCS);
+                PuntCarrega pc1 = new PuntCarrega("BCN-001", c1, 128.50, PuntCarrega.CCS);
 
                 // Anem a mostrar el punt de càrrega creat
                 System.out.println("\nEl punt de càrrega " + pc1.getIdentificador() + " ha estat creat.\n");
-                // PENDENT
+                System.out.println("Les seves dades són: " + pc1.toString());
 
                 // Anem a crear un vehicle
                 System.out.println("*** CREACIÓ DEL VEHICLE ***\n");
                 Vehicle v1 = new Vehicle("1234ABC", "Byd", "Dolphin Surf", 322);
 
                 // Anem a mostrar el vehicle
-                // PENDENT
+                System.out.println("El vehicle " + v1.getMarca() + " " + v1.getModel() + " ha estat creat.\n");
                 System.out.println("Les seves dades són: " + v1.toString() + "\n");
 
                 System.out.println("*** ACTUALITZACIÓ DE L'ESTAT DEL VEHICLE ***\n");
 
                 // Anem a posar en marxa el cotxe
-                // PENDENT
-                System.out.println("El vehicle " + v1.getMarca() + " " + v1.getModel() + " està en estat: " + v1.getEstat()
-                                                + "\n");
+                v1.engegar();
+                System.out.println("El vehicle " + v1.getMarca() + " " + v1.getModel() + " està en estat: " + v1.getEstat() + "\n");
 
                 // Anem a crear un altre punt de càrrega
                 System.out.println("*** CREACIÓ DE LA UBICACIÓ ***\n");
-                PENDENT c2 = new PENDENT(41.1189, 1.2445);
+                Coordenades c2 = new Coordenades(41.1189, 1.2445);
                 System.out.println("*** CREACIÓ DEL PUNT DE CÀRREGA ***\n");
-                PENDENT pc2 = new PENDENT("TAR-001", c2, 128.50, PuntCarrega.TYPE2);
+                PuntCarrega pc2 = new PuntCarrega("TAR-001", c2, 128.50, PuntCarrega.TYPE2);
 
                 // Anem a mostrar el punt de càrrega creat
                 System.out.println("El punt de càrrega " + pc2.getIdentificador() + " ha estat creat\n");
-                // PENDENT
+		System.out.println("Les seves dades són: " + pc2.toString() + "\n");
 
                 // Anem a mostrar la distància entre els dos punts de càrrega
-                // PENDENT
+		System.out.println("La distància entre els dos punts de càrrega creats és: " + pc1.getUbicacio().distancia(pc2.getUbicacio()) + "\n");
 
                 System.out.println("\n*** FI DE LES PROVES ***\n");
 
@@ -71,10 +70,12 @@ public class ElectroMove {
                 int autonomia = scan.nextInt();
 
                 // Anem a crear el Vehicle
-	        // PENDENT
+		Vehicle v2 = new Vehicle(matricula, marca, model, autonomia);
 
                 // Anem a mostrar que hem creat el vehicle i quines són les seves dades
-		// PENDENT
+                System.out.println("El vehicle amb matrícula " + v2.getMatricula() + " ha estat creat correctament.\n");
+		System.out.println("Les seves dades són: " + v2.toString() + "\n");
+
 
 		// no traieu aquesta línia perquè es necessita per a gestionar l'entrada de dades per teclat
 		scan.nextLine();
@@ -95,20 +96,21 @@ public class ElectroMove {
                 double latitud = scan.nextDouble();
                 System.out.print("\tLongitud: ");
                 double longitud = scan.nextDouble();
-                
-		// Anem a crear les coordenades
-		// PENDENT
-		// Anem a crear el punt de càrrega
-		// PENDENT
 
-                System.out.println("El punt de càrrega amb identificador " + pc3.getIdentificador() +
+		// Anem a crear les coordenades
+		Coordenades c3 = new Coordenades(latitud, longitud);
+		// Anem a crear el punt de càrrega
+		PuntCarrega pc3 = new PuntCarrega(identificador, c3, potencia, connector);
+
+
+                System.out.println("\nEl punt de càrrega amb identificador " + pc3.getIdentificador() +
                                 " ha estat creat correctament.\n");
                 System.out.println("Les seves dades són: " + pc3.toString() + "\n");
 
                 System.out.println("Nombre de vehicles creats: " + Vehicle.getNumVehiclesGestionats() + "\n");
 
                 // Anem a mostrar el nombre de punts de càrrega creats
-		// PENDENT
+                System.out.println("Nombre de punts de càrrega creats: " + PuntCarrega.getNumPuntsCarregaGestionats());
 
                 System.out.println("\n*** FI PROVES INTERACTIVES ***\n");
                 scan.close();
