@@ -85,7 +85,7 @@ public class PuntCarrega {
 
     // mètode per obtenir el nombre de punts de càrrega creats
     public static int getNumPuntsCarregaGestionats() {
-	return numPuntsCarregaGestionats;
+	    return numPuntsCarregaGestionats;
     }
 
     // toString()
