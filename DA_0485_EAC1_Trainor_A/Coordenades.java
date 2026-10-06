@@ -64,7 +64,7 @@ public class Coordenades {
     // toString(): mètode que retorna els valors de l'objecte. Per exemple: {Longitud: 2.1686, Latitud: 41.3874}
     @Override
     public String toString() {
-	return "{Longitud: " + this.longitud + ", Latitud: " + this.latitud + "}";
+	return "{Latitud: " + this.latitud + ", Longitud: " + this.longitud + "}";
     }
 
 }
