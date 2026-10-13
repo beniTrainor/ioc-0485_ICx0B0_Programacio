@@ -11,30 +11,30 @@ public class Coordenades {
     // Constructor: construïm un objecte de tipus Coordenades a partir de la latitud i la longitud
 
     public Coordenades(double latitud, double longitud) {
-	this.latitud = latitud;
-	this.longitud = longitud;
+        this.latitud = latitud;
+        this.longitud = longitud;
     }
 
     // getters i setters
 
     // mètode per llegir la latitud (getLatitud)
     public double getLatitud() {
-	return this.latitud;
+        return this.latitud;
     }
 
     // mètode per llegir la longitud (getLongitud)
     public double getLongitud() {
-	return this.longitud;
+        return this.longitud;
     }
 
     // mètode per assignar un nou valor a la latitud (setLatitud)
     public void setLatitud(double latitud) {
-	this.latitud = latitud;
+        this.latitud = latitud;
     }
 
     // mètode per assignar un nou valor a la longitud  (setLongitud)
     public void setLongitud(double longitud) {
-	this.longitud = longitud;
+        this.longitud = longitud;
     }
 
     // mètodes instància
@@ -64,7 +64,7 @@ public class Coordenades {
     // toString(): mètode que retorna els valors de l'objecte. Per exemple: {Longitud: 2.1686, Latitud: 41.3874}
     @Override
     public String toString() {
-	return "{Latitud: " + this.latitud + ", Longitud: " + this.longitud + "}";
+        return "{Latitud: " + this.latitud + ", Longitud: " + this.longitud + "}";
     }
 
 }
