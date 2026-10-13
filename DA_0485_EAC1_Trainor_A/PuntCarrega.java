@@ -47,7 +47,7 @@ public class PuntCarrega {
     }
 
     public int getConnector() {
-	return this.connector;
+        return this.connector;
     }
 
     public int getEstat() {
@@ -56,7 +56,7 @@ public class PuntCarrega {
 
     // setter: métode per assignar un nou valor a l'identificador
     public void setIdentificador(String identificador) {
-	this.identificador = identificador;
+        this.identificador = identificador;
     }
 
     public void setUbicacio(Coordenades ubicacio) {
