@@ -17,11 +17,14 @@ public class Vehicle {
     private int percentatge;
     private int autonomia;
     private int estat;
+    private Coordenades ubicacio;
+
 
     // Constructors
 
-    Vehicle(String matricula, String marca, String model, int autonomia) {
+    Vehicle(String matricula, Coordenades ubicacio, String marca, String model, int autonomia) {
         this.matricula = matricula;
+        this.ubicacio = new Coordenades(ubicacio.getLatitud(), ubicacio.getLongitud());
         this.marca = marca;
         this.model = model;
         this.percentatge = 100;
@@ -34,6 +37,10 @@ public class Vehicle {
 
     public String getMatricula() {
         return this.matricula;
+    }
+
+    public Coordenades getUbicacio() {
+        return this.ubicacio;
     }
 
     public String getMarca() {
@@ -58,6 +65,10 @@ public class Vehicle {
 
     public void setMatricula(String matricula) {
         this.matricula = matricula;
+    }
+
+    public void setUbicacio(Coordenades ubicacio) {
+        this.ubicacio = ubicacio;
     }
 
     public void setMarca(String marca) {
@@ -94,6 +105,19 @@ public class Vehicle {
         this.estat = EN_CARREGA;
     }
 
+    public String informacioEstat() {
+        switch (this.estat) {
+            case ATURAT:
+                return "ATURAT";
+            case EN_MOVIMENT:
+                return "EN_MOVIMENT";
+            case EN_CARREGA:
+                return "EN_CARREGA";
+            default:
+                return "";
+        }
+    }
+
     // mètodes estàtics
 
     public static int getNumVehiclesGestionats() {
@@ -105,6 +129,7 @@ public class Vehicle {
     public String toString() {
         return "{Matrícula: " + this.matricula + ", Marca: " + this.marca
                 + ", Model: " + this.model + ", Percentatge Bateria: " + this.percentatge
-                + "%, Autonomia: " + this.autonomia + " km, Estat: " + this.estat + "}";
+                + "%, Autonomia: " + this.autonomia + " km, Estat: " + this.informacioEstat()
+                + this.ubicacio.toString() + "}";
     }
 }
