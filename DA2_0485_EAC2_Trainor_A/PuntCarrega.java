@@ -79,6 +79,32 @@ public class PuntCarrega {
         return this.ubicacio.distancia(pc.getUbicacio());
     }
 
+    public String informacioConnector() {
+        switch (this.connector) {
+            case TYPE2:
+                return "TYPE2";
+            case CCS:
+                return "CCS";
+            case CHADEMO:
+                return "CHADEMO";
+            default:
+                return "";
+        }
+    }
+
+    public String informacioEstat() {
+        switch (this.estat) {
+            case DISPONIBLE:
+                return "DISPONIBLE";
+            case OCUPAT:
+                return "OCUPAT";
+            case AVARIAT:
+                return "AVARIAT";
+            default:
+                return "";
+        }
+    }
+
     // mètodes estàtics
 
     public static int getNumPuntsCarregaGestionats() {
@@ -89,8 +115,8 @@ public class PuntCarrega {
     @Override
     public String toString() {
         return "{Identificador: " + this.identificador + ", Ubicació: " + this.ubicacio.toString()
-                + ", Potencia: " + this.potencia + " kW, Connector: " + this.connector
-                + ", Estat: " + this.estat + "}";
+                + ", Potencia: " + this.potencia + " kW, Connector: " + this.informacioConnector()
+                + ", Estat: " + this.informacioEstat() + "}";
     }
 
 }
