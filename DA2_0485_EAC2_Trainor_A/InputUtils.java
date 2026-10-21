@@ -32,7 +32,35 @@ public class InputUtils {
 
    
     // implementeu els mètodes que us proposem 
+    public static int readInt(int min, int max) {
+        int value = readInt();
+        if (value < min || value > max) {
+            return ERROR_INT;
+        }
+        return value;
+    }
 
+    public static double readReal() {
+        double resultat;
+        if (scan.hasNextInt())
+            resultat = scan.nextDouble();
+        else {
+            // Ignorar el valor de l'entrada
+            scan.next();
+            resultat = ERROR_REAL;
+        }
+        // Per llegir el <cr>
+        scan.nextLine();
+        return resultat;
+    }
+
+    public static double readReal(double min, double max) {
+        double value = readReal();
+        if (value < min || value > max) {
+            return ERROR_REAL;
+        }
+        return value;
+    }
 
     // Cal definir un mètode per tancar l'Scanner
     public static void close() {
