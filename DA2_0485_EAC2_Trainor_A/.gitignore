@@ -1,5 +1,7 @@
-*.zip
-*.odt
 *.~lock.*
-*.class
 tests/
+
+# Output files
+*.zip
+*.class
+*.pdf
