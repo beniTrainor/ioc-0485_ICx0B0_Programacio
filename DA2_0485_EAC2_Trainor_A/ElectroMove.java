@@ -5,53 +5,99 @@ public class ElectroMove {
 
                 System.out.println("*** PROVES INTERACTIVES ***\n");
 
-                Scanner scan = new Scanner(System.in);
-
                 System.out.println("*** CREACIÓ DE VEHICLE ***\n");
                 System.out.print("Matrícula: ");
-                String matricula = scan.nextLine();
+                String matricula = InputUtils.readLine();
 
                 System.out.print("Marca: ");
-                String marca = scan.nextLine();
+                String marca = InputUtils.readLine();
 
                 System.out.print("Model: ");
-                String model = scan.nextLine();
+                String model = InputUtils.readLine();
 
                 System.out.print("Autonomia (en km): ");
-                int autonomia = scan.nextInt();
+                int autonomia = InputUtils.readInt();
 
-                Vehicle v1 = new Vehicle(matricula, marca, model, autonomia);
+                System.out.print("Ubicació: \n");
+                System.out.print("\tLatitud: ");
+                double vLatitud = InputUtils.readReal(Coordenades.MIN_LAT, Coordenades.MAX_LAT);
+                System.out.print("\tLongitud: ");
+                double vLongitud = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
 
-                System.out.println("El vehicle amb matrícula " + v1.getMatricula() + " ha estat creat correctament.\n");
-                System.out.println("Les seves dades són: " + v1.toString() + "\n");
 
-                scan.nextLine();
+                Vehicle v1 = new Vehicle(matricula, new Coordenades(vLatitud, vLongitud), marca, model, autonomia);
+                System.out.println("\nEl vehicle " + v1.toString() + " ha estat creat.");
+
+                InputUtils.readLine();
 
                 System.out.println("*** CREACIÓ DE PUNT DE CÀRREGA ***\n");
                 System.out.print("Identificador: ");
-                String identificador = scan.nextLine();
+                String identificador = InputUtils.readLine();
 
                 System.out.print("Potència (en kW): ");
-                double potencia = scan.nextDouble();
+                double potencia = InputUtils.readReal();
 
                 System.out.println("\t1 - TYPE2\n\t2 - CCS\n\t3 - CHADEMO");
                 System.out.print("Connector: ");
-                int connector = scan.nextInt();
+                int connector = InputUtils.readInt(1, 3);
+                if (connector == InputUtils.ERROR_INT) {
+                        System.err.println("Error en la introducció de les dades.");
+                        return;
+                }
 
                 System.out.println("Ubicació:");
                 System.out.print("\tLatitud: ");
-                double latitud = scan.nextDouble();
+                double latitud = InputUtils.readReal(Coordenades.MIN_LAT, Coordenades.MAX_LAT);
                 System.out.print("\tLongitud: ");
-                double longitud = scan.nextDouble();
+                double longitud = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
                 Coordenades c2 = new Coordenades(latitud, longitud);
                 PuntCarrega pc1 = new PuntCarrega(identificador, c2, potencia, connector);
 
-                System.out.println("El punt de càrrega amb identificador " + pc1.getIdentificador() +
-                                " ha estat creat correctament.\n");
-                System.out.println("Les seves dades són: " + pc1.toString() + "\n");
+                System.out.println("\nEl punt de càrrega " + pc1.toString() +
+                                " ha estat creat.\n");
+
+                System.out.println("*** CREACIÓ DE PUNT DE CÀRREGA ***\n");
+                System.out.print("Identificador: ");
+                String identificador2 = InputUtils.readLine();
+
+                System.out.print("Potència (en kW): ");
+                double potencia2 = InputUtils.readReal();
+
+                System.out.println("\t1 - TYPE2\n\t2 - CCS\n\t3 - CHADEMO");
+                System.out.print("Connector: ");
+                int connector2 = InputUtils.readInt(1, 3);
+                if (connector == InputUtils.ERROR_INT) {
+                        System.err.println("Error en la introducció de les dades.");
+                        return;
+                }
+
+                System.out.println("Ubicació:");
+                System.out.print("\tLatitud: ");
+                double latitud2 = InputUtils.readReal(Coordenades.MIN_LAT, Coordenades.MAX_LAT);
+                System.out.print("\tLongitud: ");
+                double longitud2 = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
+                Coordenades c3 = new Coordenades(latitud2, longitud2);
+                PuntCarrega pc2 = new PuntCarrega(identificador2, c3, potencia2, connector2);
+
+                System.out.println("\nEl punt de càrrega " + pc2.toString() + " ha estat creat.");
+
+		v1.engegar();
+		System.out.println("\nL'estat del vehicle amb matrícula " + v1.getMatricula() + " és: " + v1.informacioEstat() + ".\n");
+
+		v1.carregar();
+		System.out.println(v1.toString());
+
+                PuntCarrega pcV1;
+                if (v1.getUbicacio().distancia(pc1.getUbicacio()) < v1.getUbicacio().distancia(pc2.getUbicacio()))
+                        pcV1 = pc1;
+                else
+                        pcV1 = pc2;
+                pcV1.setEstat(PuntCarrega.OCUPAT);
+                System.out.println("\nEl vehicle amb matrícula " + v1.getMatricula() + " es posa en càrrega al punt de càrrega " + pcV1.getIdentificador() + ".\n");
+                System.out.println(pcV1.toString());
 
                 System.out.println("\n*** FI PROVES INTERACTIVES ***\n");
-                scan.close();
+                InputUtils.close();
         }
 
 }
