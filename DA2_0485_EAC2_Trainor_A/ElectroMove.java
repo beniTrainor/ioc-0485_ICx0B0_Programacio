@@ -41,7 +41,7 @@ public class ElectroMove {
                 System.out.print("Connector: ");
                 int connector = InputUtils.readInt(1, 3);
                 if (connector == InputUtils.ERROR_INT) {
-                        System.err.println("Error en la introducció de les dades.");
+                        System.err.println("\nError en la introducció de les dades.");
                         return;
                 }
 
