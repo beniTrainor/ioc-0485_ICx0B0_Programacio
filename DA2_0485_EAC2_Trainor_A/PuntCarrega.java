@@ -115,7 +115,7 @@ public class PuntCarrega {
     @Override
     public String toString() {
         return "{Identificador: " + this.identificador + ", Ubicació: " + this.ubicacio.toString()
-                + ", Potencia: " + this.potencia + " kW, Connector: " + this.informacioConnector()
+                + ", Potència: " + this.potencia + " kW, Connector: " + this.informacioConnector()
                 + ", Estat: " + this.informacioEstat() + "}";
     }
 
