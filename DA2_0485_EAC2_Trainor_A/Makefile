@@ -22,3 +22,8 @@ OBJ:= $(SRC:.java=.class)
 
 clean:
 	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME).zip
+
+re: fclean all
