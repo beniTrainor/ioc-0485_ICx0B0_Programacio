@@ -81,18 +81,26 @@ public class ElectroMove {
 
                 System.out.println("\nEl punt de càrrega " + pc2.toString() + " ha estat creat.");
 
+		// Gestió de la càrrega del vehicle
+
+		// 1. Posar en marxa
 		v1.engegar();
 		System.out.println("\nL'estat del vehicle amb matrícula " + v1.getMatricula() + " és: " + v1.informacioEstat() + ".\n");
 
-		v1.carregar();
-		System.out.println(v1.toString());
-
+		// 2. Escollir el punt de càrrega més pròxim al vehicle
                 PuntCarrega pcV1;
                 if (v1.getUbicacio().distancia(pc1.getUbicacio()) < v1.getUbicacio().distancia(pc2.getUbicacio()))
                         pcV1 = pc1;
                 else
                         pcV1 = pc2;
+
+		// 3. Posar el vehicle en càrrega.
+		v1.carregar();
+		System.out.println(v1.toString());
+
+		// 4. Posar el punt de càrrega en estat ocupat.
                 pcV1.setEstat(PuntCarrega.OCUPAT);
+
                 System.out.println("\nEl vehicle amb matrícula " + v1.getMatricula() + " es posa en càrrega al punt de càrrega " + pcV1.getIdentificador() + ".\n");
                 System.out.println(pcV1.toString());
 
