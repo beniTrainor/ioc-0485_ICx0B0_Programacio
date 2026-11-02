@@ -128,8 +128,8 @@ public class Vehicle {
     @Override
     public String toString() {
         return "{Matrícula: " + this.matricula + ", Marca: " + this.marca
-                + ", Model: " + this.model + ", Percentatge Bateria: " + this.percentatge
+                + ", Model: " + this.model + ", Percentatge bateria: " + this.percentatge
                 + "%, Autonomia: " + this.autonomia + " km, Estat: " + this.informacioEstat()
-                + this.ubicacio.toString() + "}";
+                + ", Ubicació: " + this.ubicacio.toString() + "}";
     }
 }
