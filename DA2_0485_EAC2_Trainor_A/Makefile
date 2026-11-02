@@ -1,4 +1,6 @@
 NAME	:= DA2_0485_EAC2_Trainor_A
+ODT_TO_PDF := libreoffice --headless --convert-to pdf
+ODT	:= $(NAME).odt
 PDF	:= $(NAME).pdf
 SRC	:= ElectroMove.java \
 	Vehicle.java \
@@ -7,7 +9,8 @@ SRC	:= ElectroMove.java \
 	InputUtils.java
 MAIN	:= ElectroMove
 
-$(NAME): $(SRC) $(PDF)
+$(NAME): $(SRC) $(ODT)
+	$(ODT_TO_PDF) $(ODT)
 	zip -r $(NAME).zip $(SRC) $(PDF)
 
 all: $(NAME)
