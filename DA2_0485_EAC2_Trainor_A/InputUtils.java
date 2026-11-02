@@ -42,7 +42,7 @@ public class InputUtils {
 
     public static double readReal() {
         double resultat;
-        if (scan.hasNextInt())
+        if (scan.hasNextDouble())
             resultat = scan.nextDouble();
         else {
             // Ignorar el valor de l'entrada
