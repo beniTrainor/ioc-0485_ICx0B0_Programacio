@@ -1,0 +1,7 @@
+*.~lock.*
+tests/
+
+# Output files
+*.zip
+*.class
+*.pdf
