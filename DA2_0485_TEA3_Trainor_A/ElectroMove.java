@@ -40,25 +40,72 @@ public class ElectroMove {
                 50.0, PuntCarrega.TYPE2);
 
         do {
-            // PENDENT: mostrar menú
-            // PENDENT: llegir opció
-            System.out.println();
-            switch (opcio) {
-                case 1:
-                    // PENDENT: mostrar el llistat de vehicles
+                System.out.println("\n\tGESTIÓ MOBILITAT ELÈCTRICA\n");
+                System.out.println("1. Mostrar vehicles");
+                System.out.println("2. Mostrar punts de càrrega");
+                System.out.println("3. Posar en càrrega vehicle");
+                System.out.println("4. Donar d'alta vehicle");
+                System.out.println("5. Sortir");
+                System.out.print("\n\tEscull una opció: ");
+		opcio = InputUtils.readInt(1, 5);
 
-                case 2:
-                    // PENDENT: mostrar el llistat dels punts de càrrega
+                switch (opcio) {
+                        case 1:
+                        // PENDENT: mostrar el llistat de vehicles
+                                for (int i = 0; i < vehicles.length; i++) {
+                                        if (vehicles[i] != null)
+                                                System.out.println(vehicles[i].toString());
+                                }
+                                break;
+                        case 2:
+                        // PENDENT: mostrar el llistat dels punts de càrrega
+                                for (int i = 0; i < puntsCarrega.length; i++) {
+                                        if (puntsCarrega[i] != null)
+                                                System.out.println(puntsCarrega[i].toString());
+                                }
 
-                case 3:
-                    // PENDENT: gestionar la càrrega del cotxe (TREBALL EN EQUIP)
+                        case 3:
+                        // PENDENT: gestionar la càrrega del cotxe (TREBALL EN EQUIP)
+                                bool haEstatTrobada = false;
+                                String matriculaIntroduida = InputUtils.readLine();
+                                for (int i = 0; i < vehicles.length; i++) {
+                                        if (vehicles[i].getMatricula().equals(matriculaIntroduida)) {
+                                                haEstatTrobada = true;
+                                                 // 1. Obtenir el punt de càrrega lliure que es troba més a prop del vehicle.
+                                                int minimaDistancia = 1_000_000_000;
+                                                PuntCarrega pcProper;
+                                                for (int j = 0; j < puntsCarrega.length; j++) {
+                                                        double distanciaVehiclePuntCarrega = vehicles[i].getUbicacio().distancia(puntsCarrega[j].getUbicacio());
+                                                        if (distanciaVehiclePuntCarrega < minimaDistancia) {
+                                                                minimaDistancia = distanciaVehiclePuntCarrega;
+                                                                pcProper = puntsCarrega[j];
+                                                        }
+                                                }
+                                                // Si existeix un punt de càrrega lliure, cal seguir els següents passos:
+                                                if (pcProper != null) {
+                                                        // 1. Canviar l’estat del vehicle per indicar que s’està carregant.
+                                                        vehicles[i].carregar();
+                                                        // 2. Canviar l’estat del punt de càrrega seleccionat a ocupat.
+                                                        pcProper.setEstat(PuntCarrega.OCUPAT);
+                                                        // 3. Mostrar un missatge indicant que el vehicle s’està carregant i especificar l’identificador del
+                                                        // punt de càrrega assignat.
+                                                        System.out.println("");
+                                                } else {
+                                                        // Si no hi ha cap punt de càrrega lliure, cal mostrar un missatge d’error i no iniciar la càrrega.
+                                                }
+                                        }
+                                }
+                                if (!haEstatTrobada) {
+                                        System.out.println("La matrícula del vehicle no existeix");
+                                }
+                                break;
 
-                case 4:
-                    // PENDENT: gestionar l'alta de vehicle
+                        case 4:
+                        // PENDENT: gestionar l'alta de vehicle
 
-                case 5:
-                    // PENDENT: gestionar la finalització del programa
-            }
+                        case 5:
+                        // PENDENT: gestionar la finalització del programa
+                }
         } while (opcio != 5);
         InputUtils.close();
     }
