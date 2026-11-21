@@ -104,7 +104,53 @@ public class ElectroMove {
                                 puntCarregaProxim.setEstat(PuntCarrega.OCUPAT);
                         case 4:
                         // PENDENT: gestionar l'alta de vehicle
-
+                                System.out.println("");
+                                int index_lliure = vehicles.length;
+                                for (int i = 0; i < vehicles.length; i++) {
+                                        if (vehicles[i] == null) {
+                                                index_lliure = i;
+                                                break;
+                                        }
+                                }
+                                if (index_lliure < vehicles.length) {
+                                        // Demanar
+                                        System.out.print("Matrícula: ");
+                                        String novaMatricula = InputUtils.readLine();
+                                        boolean vehicleExisteix = false;
+                                        for (int i = 0; i < vehicles.length; i++) {
+                                                if (vehicles[i] != null && vehicles[i].getMatricula().equals(novaMatricula)) {
+                                                        vehicleExisteix = true;
+                                                        break;
+                                                }
+                                        }
+                                        if (!vehicleExisteix) {
+                                                System.out.print("Marca: ");
+                                                String marca = InputUtils.readLine();
+                                                System.out.print("Model: ");
+                                                String model = InputUtils.readLine();
+                                                System.out.print("Autonomia (en km): ");
+                                                int autonomia = InputUtils.readInt();
+                                                System.out.println("Ubicació:");
+                                                System.out.print("\tLatitud: ");
+						double latitud = InputUtils.readReal();
+                                                if (latitud < Coordenades.MIN_LAT || latitud > Coordenades.MAX_LAT) {
+                                                        System.err.println("S'ha superat el límit permès de latitud.");
+                                                        break;
+                                                }
+                                                System.out.print("\tLongitud: ");
+						double longitud = InputUtils.readReal();
+                                                if (longitud < Coordenades.MIN_LONG || longitud > Coordenades.MAX_LONG) {
+                                                        System.err.println("S'ha superat el límit permès de longitud.");
+                                                        break;
+                                                }
+                                                vehicles[index_lliure] = new Vehicle(novaMatricula, marca, model, autonomia, new Coordenades(latitud, longitud));
+                                                System.out.println("\nEl vehicle ha estat creat.");
+                                        } else {
+                                                System.err.println("\nAquesta matrícula ja existeix.");
+                                        }
+                                } else {
+                                        System.err.println("\nNo es poden registrar més vehicles.");
+                                }
                         case 5:
                         // PENDENT: gestionar la finalització del programa
                 }
