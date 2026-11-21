@@ -132,17 +132,9 @@ public class ElectroMove {
                                                 int autonomia = InputUtils.readInt();
                                                 System.out.println("Ubicació:");
                                                 System.out.print("\tLatitud: ");
-						double latitud = InputUtils.readReal();
-                                                if (latitud < Coordenades.MIN_LAT || latitud > Coordenades.MAX_LAT) {
-                                                        System.err.println("S'ha superat el límit permès de latitud.");
-                                                        break;
-                                                }
+						double latitud = InputUtils.readReal(Coordenades.MIN_LAT, Coordenades.MAX_LAT);
                                                 System.out.print("\tLongitud: ");
-						double longitud = InputUtils.readReal();
-                                                if (longitud < Coordenades.MIN_LONG || longitud > Coordenades.MAX_LONG) {
-                                                        System.err.println("S'ha superat el límit permès de longitud.");
-                                                        break;
-                                                }
+						double longitud = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
                                                 vehicles[index_lliure] = new Vehicle(novaMatricula, marca, model, autonomia, new Coordenades(latitud, longitud));
                                                 System.out.println("\nEl vehicle ha estat creat.");
                                         } else {
