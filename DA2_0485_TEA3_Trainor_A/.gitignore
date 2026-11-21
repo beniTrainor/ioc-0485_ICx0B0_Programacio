@@ -1,5 +1,6 @@
 *.~lock.*
 tests/
+.vscode/
 
 # Output files
 *.zip
