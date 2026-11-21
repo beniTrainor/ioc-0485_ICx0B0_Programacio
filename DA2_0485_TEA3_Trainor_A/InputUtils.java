@@ -81,7 +81,6 @@ public class InputUtils {
                     break;
                 }
             }
-            scan.next();
         }
         scan.nextLine();
         return resultat;
