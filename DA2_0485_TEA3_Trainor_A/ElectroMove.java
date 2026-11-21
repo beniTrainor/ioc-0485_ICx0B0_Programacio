@@ -152,7 +152,7 @@ public class ElectroMove {
                                         System.err.println("\nNo es poden registrar més vehicles.");
                                 }
                         case 5:
-                        // PENDENT: gestionar la finalització del programa
+                                System.out.println("\n\nSortint del programa...");
                 }
         } while (opcio != 5);
         InputUtils.close();
