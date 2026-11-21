@@ -40,28 +40,30 @@ public class ElectroMove {
                 50.0, PuntCarrega.TYPE2);
 
         do {
-                System.out.println("\n\tGESTIÓ MOBILITAT ELÈCTRICA\n");
-                System.out.println("1. Mostrar vehicles");
-                System.out.println("2. Mostrar punts de càrrega");
-                System.out.println("3. Posar en càrrega vehicle");
-                System.out.println("4. Donar d'alta vehicle");
-                System.out.println("5. Sortir");
-                System.out.print("\n\tEscull una opció: ");
+                System.out.println("\n\t\tGESTIÓ MOBILITAT ELÈCTRICA\n");
+                System.out.println("\t1. Mostrar vehicles");
+                System.out.println("\t2. Mostrar punts de càrrega");
+                System.out.println("\t3. Posar en càrrega vehicle");
+                System.out.println("\t4. Donar d'alta vehicle");
+                System.out.println("\t5. Sortir");
+                System.out.print("\n\t\tEscull una opció: ");
 		opcio = InputUtils.readInt(1, 5);
 
                 switch (opcio) {
                         case 1:
+                                System.out.println("");
                                 for (int i = 0; i < vehicles.length; i++) {
                                         if (vehicles[i] != null)
                                                 System.out.println(vehicles[i].toString());
                                 }
                                 break;
                         case 2:
+                                System.out.println("");
                                 for (int i = 0; i < puntsCarrega.length; i++) {
                                         if (puntsCarrega[i] != null)
                                                 System.out.println(puntsCarrega[i].toString());
                                 }
-
+				break;
                         case 3:
                                 System.out.print("\nIntrodueix matrícula vehicle: ");
                                 String matricula = InputUtils.readLine();
@@ -73,7 +75,7 @@ public class ElectroMove {
                                         }
                                 }
                                 if (vehicleTrobat == null) {
-                                        System.err.println("La matrícula del vehicle no existeix");
+                                        System.err.println("\nLa matrícula del vehicle no existeix");
                                         break;
                                 }
                                 double distanciaMinima = Double.MAX_VALUE;
@@ -89,12 +91,12 @@ public class ElectroMove {
                                         }
                                 }
                                 if (puntCarregaProxim == null) {
-                                        System.err.println("No hi ha cap punt de càrrega lliure.");
+                                        System.err.println("\nNo hi ha cap punt de càrrega lliure.");
                                         break;
                                 } else {
                                         // 3. Mostrar un missatge indicant que el vehicle s’està carregant i especificar
                                         // l’identificador del del punt de càrrega assignat.
-                                        System.out.println("El vehicle s'està carregant al punt de càrrega " + puntCarregaProxim.getIdentificador());
+                                        System.out.println("\nEl vehicle s'està carregant al punt de càrrega " + puntCarregaProxim.getIdentificador());
                                 }
                                 // 1. Canviar l’estat del vehicle per indicar que s’està carregant.
                                 vehicleTrobat.carregar();
