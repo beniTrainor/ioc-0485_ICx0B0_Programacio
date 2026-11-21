@@ -18,13 +18,15 @@ public class InputUtils {
     // Revisa si el llegit és un nombre enter
     public static int readInt() {
         int resultat;
-        if (scan.hasNextInt())
-            resultat = scan.nextInt();
-        else {
-            // Ignorar el valor de l'entrada
+        while (scan.hasNext()) {
+            if (!scan.hasNextInt()) {
+                System.out.println("\nEl valor ha de ser numèric, torna a intentar-ho.\n");
+            } else {
+                break;
+            }
             scan.next();
-            resultat = ERROR_INT;
         }
+        resultat = scan.nextInt();
         // Per llegir el <cr>
         scan.nextLine();
         return resultat;
@@ -32,19 +34,22 @@ public class InputUtils {
 
     // Revisa si el llegit és un nombre enter i està comprès dins d'un rang.
     public static int readInt(int valorMinim, int valorMaxim) {
-        //
         int resultat = 0;
-        if (scan.hasNextInt()) {
-            resultat = scan.nextInt();
-            // Verifica que sigui un valor dins del rang
-            if (resultat < valorMinim || resultat > valorMaxim) {
-                // En cas que no estigui dins el rang, retornarà el codi d'error.
-                resultat = ERROR_INT;
+        while (scan.hasNext()) {
+            if (!scan.hasNextInt()) {
+                System.out.println("\nEl valor ha de ser numèric, torna a intentar-ho.\n");
+            } else {
+                resultat = scan.nextInt();
+                if (resultat < valorMinim || resultat > valorMaxim) {
+                    System.out.println("\nEl valor introduït és fora de rang, torna a intentar-ho.\n");
+                    scan.nextInt();
+                } else {
+                    break;
+                }
             }
-        } else {
             scan.next();
-            resultat = ERROR_INT;
         }
+        // Per llegir el <cr>
         scan.nextLine();
         return resultat;
     }
