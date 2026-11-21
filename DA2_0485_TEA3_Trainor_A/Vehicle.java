@@ -26,6 +26,9 @@ public class Vehicle {
         this.marca = marca;
         this.model = model;
         this.percentatge = 100;
+        if (autonomia <= 0) {
+            throw new AssertionError("Autonomia incorrecta");
+        }
         this.autonomia = autonomia;
         this.estat = ATURAT;
         this.ubicacio = ubicacio;
