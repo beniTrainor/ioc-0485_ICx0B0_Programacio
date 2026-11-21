@@ -6,10 +6,6 @@ public class InputUtils {
     // i que, a més, tothom fa servir el mateix.
     private static Scanner scan = new Scanner(System.in);
 
-    // Definim quins són els codis d'error
-    public static final int ERROR_INT = Integer.MAX_VALUE;
-    public static final double ERROR_REAL = Double.MAX_VALUE;
-
     // La lectura d'un String mai pot donar un error
     public static String readLine() {
         return scan.nextLine();
