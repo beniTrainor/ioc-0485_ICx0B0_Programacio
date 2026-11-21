@@ -20,11 +20,11 @@ public class InputUtils {
         int resultat;
         while (scan.hasNext()) {
             if (!scan.hasNextInt()) {
-                System.out.println("\nEl valor ha de ser numèric, torna a intentar-ho.\n");
+                System.err.println("\nEl valor ha de ser numèric, torna a intentar-ho.\n");
+                scan.next();
             } else {
                 break;
             }
-            scan.next();
         }
         resultat = scan.nextInt();
         // Per llegir el <cr>
@@ -37,17 +37,16 @@ public class InputUtils {
         int resultat = 0;
         while (scan.hasNext()) {
             if (!scan.hasNextInt()) {
-                System.out.println("\nEl valor ha de ser numèric, torna a intentar-ho.\n");
+                System.err.println("\nEl valor ha de ser numèric, torna a intentar-ho.\n");
+                scan.next();
             } else {
                 resultat = scan.nextInt();
                 if (resultat < valorMinim || resultat > valorMaxim) {
-                    System.out.println("\nEl valor introduït és fora de rang, torna a intentar-ho.\n");
-                    scan.nextInt();
+                    System.err.println("\nEl valor introduït és fora de rang, torna a intentar-ho.\n");
                 } else {
                     break;
                 }
             }
-            scan.next();
         }
         // Per llegir el <cr>
         scan.nextLine();
@@ -56,13 +55,15 @@ public class InputUtils {
 
     public static double readReal() {
         double resultat;
-        if (scan.hasNextDouble())
-            resultat = scan.nextDouble();
-        else {
-            // Ignorar el valor de l'entrada
-            scan.next();
-            resultat = ERROR_REAL;
+        while (scan.hasNext()) {
+            if (!scan.hasNextDouble()) {
+                System.err.println("El valor ha de ser numèric, torna a intentar-ho.");
+                scan.next();
+            } else {
+                break;
+            }
         }
+        resultat = scan.nextDouble();
         scan.nextLine();
         return resultat;
     }
@@ -71,17 +72,20 @@ public class InputUtils {
     public static double readReal(double valorMinim, double valorMaxim) {
         //
         double resultat = 0.0;
-        if (scan.hasNextDouble()) {
-            resultat = scan.nextDouble();
-            // Verifica que sigui un valor dins del rang
-            if (resultat < valorMinim || resultat > valorMaxim) {
-                // En cas que no estigui dins el rang, retornarà el valor negatiu més petit
-                resultat = ERROR_REAL;
+        while (scan.hasNext()) {
+            if (!scan.hasNextDouble()) {
+                System.err.println("El valor ha de ser numèric, torna a intentar-ho.");
+                scan.next();
+            } else {
+                resultat = scan.nextDouble();
+                // Verifica que sigui un valor dins del rang
+                if (resultat < valorMinim || resultat > valorMaxim) {
+                    System.err.println("\nEl valor introduït és fora de rang, torna a intentar-ho.\n");
+                } else {
+                    break;
+                }
             }
-            //
-        } else {
             scan.next();
-            resultat = ERROR_REAL;
         }
         scan.nextLine();
         return resultat;
