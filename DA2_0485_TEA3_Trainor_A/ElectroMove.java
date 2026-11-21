@@ -102,6 +102,7 @@ public class ElectroMove {
                                 vehicleTrobat.carregar();
                                 // 2. Canviar l’estat del punt de càrrega seleccionat a ocupat.
                                 puntCarregaProxim.setEstat(PuntCarrega.OCUPAT);
+                                break;
                         case 4:
                         // PENDENT: gestionar l'alta de vehicle
                                 System.out.println("");
@@ -143,8 +144,10 @@ public class ElectroMove {
                                 } else {
                                         System.err.println("\nNo es poden registrar més vehicles.");
                                 }
+                                break;
                         case 5:
                                 System.out.println("\n\nSortint del programa...");
+                                break;
                 }
         } while (opcio != 5);
         InputUtils.close();
