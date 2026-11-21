@@ -27,8 +27,11 @@ public class Vehicle {
         this.model = model;
         this.percentatge = 100;
         if (autonomia <= 0) {
-            throw new AssertionError("Autonomia incorrecta");
+            throw new IllegalArgumentException("L'autonomia ha de ser superior a zero");
         }
+        // if (autonomia <= 0) {
+        //     throw new AssertionError("Autonomia incorrecta");
+        // }
         this.autonomia = autonomia;
         this.estat = ATURAT;
         this.ubicacio = ubicacio;
