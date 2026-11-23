@@ -104,7 +104,6 @@ public class ElectroMove {
                                 puntCarregaProxim.setEstat(PuntCarrega.OCUPAT);
                                 break;
                         case 4:
-                        // PENDENT: gestionar l'alta de vehicle
                                 System.out.println("");
                                 int index_lliure = vehicles.length;
                                 for (int i = 0; i < vehicles.length; i++) {
