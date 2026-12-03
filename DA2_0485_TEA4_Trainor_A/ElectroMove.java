@@ -37,7 +37,7 @@ public class ElectroMove {
 					posarEnCarrega(gestorV, gestorPC);
 					break;
 				case 6:
-					// PENDENT
+					altaVehicle(gestorV);
 					break;
 				case 7:
 					System.out.println("\nSortint del programa...");
@@ -150,7 +150,59 @@ public class ElectroMove {
 	}
 
 	public static void altaVehicle(GestorVehicles gestorV) {
-		// PENDENT
+		if (gestorV.hiHaEspaiDisponible()) {
+			System.out.print("Matrícula: ");
+			String matricula = InputUtils.readLine();
+			if (gestorV.getVehicle(matricula) != null) {
+				System.out.println();
+				System.out.println("Aquesta matrícula ja existeix.");
+
+			} else {
+				Vehicle nouVehicle = creaVehicle(gestorV, matricula);
+				if (nouVehicle != null) {
+					gestorV.afegir(nouVehicle);
+					System.out.println();
+					System.out.println("El vehicle ha estat creat.");
+				}
+			}
+		} else {
+			System.out.println("No es poden registrar més vehicles.");
+		}
+	}
+
+	private static Vehicle creaVehicle(GestorVehicles gestorV, String matricula) {
+		Vehicle nouVehicle = null;
+
+		System.out.print("Marca: ");
+		String marca = InputUtils.readLine();
+		System.out.print("Model: ");
+		String model = InputUtils.readLine();
+		System.out.print("Autonomia (en km): ");
+		int autonomia = InputUtils.readInt();
+		System.out.println("Ubicació:");
+		System.out.print("\tLatitud: ");
+		double latitud = InputUtils.readReal(Coordenades.MIN_LAT, Coordenades.MAX_LAT);
+		System.out.print("\tLongitud: ");
+		double longitud = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
+		System.out.print("Tipologia vehicle (1 - BEV | 2 - PHEV): ");
+		int tipusVehicle = InputUtils.readInt(1, 2);
+		if (tipusVehicle == GestorVehicles.BEV) {
+			System.out.print("Temps de càrrega (en hores): ");
+			double tempsCarrega = InputUtils.readReal();
+			System.out.print("Tipus connector (1 - TYPE2 | 2 - CCS | 3 - CHADEMO): ");
+			int tipusConnector = InputUtils.readInt(1, 3);
+			nouVehicle = new VehicleBEV(matricula, marca, model, autonomia, new Coordenades(latitud, longitud),
+				tempsCarrega, tipusConnector);
+		} else if (tipusVehicle == GestorVehicles.PHEV) {
+			System.out.print("Capacitat de la bateria (kWh): ");
+			double capacitatBateria = InputUtils.readReal();
+			System.out.print("Consum combustible (litres/100km): ");
+			double consumCombustible = InputUtils.readReal();
+			nouVehicle = new VehiclePHEV(matricula, marca, model, autonomia, new Coordenades(latitud, longitud),
+				capacitatBateria, consumCombustible);
+		}
+
+		return nouVehicle;
 	}
 
 }
