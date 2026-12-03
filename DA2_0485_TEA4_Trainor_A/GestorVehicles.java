@@ -117,7 +117,6 @@ public class GestorVehicles {
     public String obtenirLlistatPerMarques() {
         String llistat = "";
         String[] marques = obtenirMarques();
-
         marques = eliminaDuplicats(marques);
         llistat += "Marca\tBEV\tPHEV\n";
         for (int i = 0; i < marques.length; i++) {
