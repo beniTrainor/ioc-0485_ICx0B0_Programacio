@@ -10,8 +10,8 @@ public class GestorVehicles {
 
     // Constructor
     public GestorVehicles (int capacitat) {
-        this.totalVehicles = capacitat;
-        this.vehicles = new Vehicle[this.totalVehicles];
+        this.totalVehicles = 0;
+        this.vehicles = new Vehicle[capacitat];
     }
 
     // Cerca el vehicle per matrícula i en cas de no trobar-lo retornat null
@@ -29,10 +29,11 @@ public class GestorVehicles {
     // Afegeix un vehicle al gestor si hi ha espai. Retorna cert si l'ha afegit i fals en cas contrari.                     
     public boolean afegir(Vehicle vehicle) {
         boolean haAfegit = false;
-        for (int i = 0; i < this.totalVehicles; i++) {
+        for (int i = 0; i <= this.totalVehicles; i++) {
             if (vehicles[i] == null) {
                 vehicles[i] = vehicle;
                 haAfegit = true;
+                totalVehicles++;
                 break;
             }
         }

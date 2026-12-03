@@ -4,17 +4,18 @@ public class GestorPuntsCarrega {
 
     // Constructor
     public GestorPuntsCarrega(int capacitat) {
-        this.totalPuntsCarrega = capacitat;
-        this.puntsCarrega = new PuntCarrega[this.totalPuntsCarrega];
+        this.totalPuntsCarrega = 0;
+        this.puntsCarrega = new PuntCarrega[capacitat];
     }
 
     // Afegeix un punt de càrrega al gestor si hi ha espai. Retorna cert si l'ha afegit i fals en cas contrari. 
     public boolean afegir(PuntCarrega puntCarrega) {
         boolean haAfegit = false;
-        for (int i = 0; i < this.totalPuntsCarrega; i++) {
+        for (int i = 0; i <= this.totalPuntsCarrega; i++) {
             if (puntsCarrega[i] == null) {
                 puntsCarrega[i] = puntCarrega;
                 haAfegit = true;
+                totalPuntsCarrega++;
                 break;
             }
         }
