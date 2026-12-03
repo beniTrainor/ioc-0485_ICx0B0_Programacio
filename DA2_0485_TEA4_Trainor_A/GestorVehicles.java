@@ -79,7 +79,7 @@ public class GestorVehicles {
     // Retorna cert si hi ha espai per emmagatzemar més vehicle. Si el gestor està ple retorna false
     public boolean hiHaEspaiDisponible() {
         boolean hiHaEspai = false;
-        for (int i = 0; i < this.totalVehicles; i++) {
+        for (int i = 0; i < this.vehicles.length; i++) {
             if (vehicles[i] == null) {
                 hiHaEspai = true;
             }
