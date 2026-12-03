@@ -31,12 +31,10 @@ public class GestorVehicles {
         int indexLliure = -1;
         for (int i = 0; i < this.totalVehicles; i++) {
             if (vehicles[i] == null) {
+                vehicles[i] = vehicle;
                 indexLliure = i;
                 break;
             }
-        }
-        if (indexLliure != -1) {
-            vehicles[indexLliure] = vehicle;
         }
         return indexLliure != -1;
     }
