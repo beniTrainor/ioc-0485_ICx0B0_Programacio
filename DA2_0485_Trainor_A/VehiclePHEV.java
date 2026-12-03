@@ -1,18 +1,39 @@
-public class VehiclePHEV //PENDENT {
+public class VehiclePHEV extends Vehicle {
 
     // atributs
     private double capacitatBateria;
     private double consumCombustible;
 
     // constructor 
-    // PENDENT
-
+    public VehiclePHEV(double capacitatBateria, double consumCombustible) {
+        super();
+        this.capacitatBateria = capacitatBateria;
+        this.consumCombustible = consumCombustible;
+    }
 
     // getters i setters
-    // PENDENT
-
+    public double getCapacitatBateria() {
+        return this.capacitatBateria;
+    }
+    public void setCapacitatBateria(double capacitatBateria) {
+        this.capacitatBateria = capacitatBateria;
+    }
+    public double getConsumCombustible() {
+        return this.consumCombustible;
+    }
+    public void setConsumCombustible(double consumCombustible) {
+        this.consumCombustible = consumCombustible;
+    }
 
     // toString
-    // PENDENT
+    @Override
+    public String toString() {
+        return "{" + super.getMatricula() + ", " + super.getMarca()
+            + ", " + super.getModel() + ",  " + super.getPercentatge()
+            + "%, " + super.getAutonomia() + " km, " + super.informacioEstat()
+            + ", " + super.getUbicacio().toString()
+            + this.getCapacitatBateria() + " kWh, " + this.consumCombustible()
+            + "}";
+    }
 
 }

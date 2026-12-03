@@ -1,4 +1,4 @@
-public class VehicleBEV //PENDENT {
+public class VehicleBEV extends Vehicle {
 
     // atributs
     private double tempsCarrega;
@@ -6,19 +6,50 @@ public class VehicleBEV //PENDENT {
 
 
     // constructor 
-    // PENDENT
-
+    public VehicleBEV(double tempsCarrega, int tipusConnector) {
+        super();
+        this.tempsCarrega = tempsCarrega;
+        this.tipusConnector = tipusConnector;
+    }
 
     // getters i setters
-    // PENDENT
-
+    public double getTempsCarrega() {
+        return this.tempsCarrega;
+    }
+    public void setTempsCarrega(double tempsCarrega) {
+        this.tempsCarrega = tempsCarrega;
+    }
+    public int getTipusConnector() {
+        return this.tipusConnector;
+    }
+    public void setTipusConnector(int tipusConnector) {
+        this.tipusConnector = tipusConnector;
+    }
 
     // mètode instància
     public String informacioConnector() {
-    	// PENDENT
+        String connector;
+        switch (this.connector) {
+            case TYPE2:
+                connector = "TYPE2";
+                break;
+            case CCS:
+                connector = "CCS";
+                break;
+            default:
+                connector = "CHADEMO";
+        }
+        return connector;
     }
 
-
     // toString
-    // PENDENT
+    @Override
+    public String toString() {
+        return "{" + super.getMatricula() + ", " + super.getMarca()
+            + ", " + super.getModel() + ",  " + super.getPercentatge()
+            + "%, " + super.getAutonomia() + " km, " + super.informacioEstat()
+            + ", " + super.getUbicacio().toString()
+            + this.getTempsCarrega() + ", " + this.informacioConnector()
+            + "}";
+    }
 }
