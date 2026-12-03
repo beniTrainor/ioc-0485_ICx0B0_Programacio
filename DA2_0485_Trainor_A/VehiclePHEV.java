@@ -5,8 +5,9 @@ public class VehiclePHEV extends Vehicle {
     private double consumCombustible;
 
     // constructor 
-    public VehiclePHEV(double capacitatBateria, double consumCombustible) {
-        super();
+    public VehiclePHEV(String matricula, String marca, String model, int autonomia, Coordenades ubicacio,
+        double capacitatBateria, double consumCombustible) {
+        super(matricula, marca, model, autonomia, ubicacio);
         this.capacitatBateria = capacitatBateria;
         this.consumCombustible = consumCombustible;
     }
@@ -32,7 +33,7 @@ public class VehiclePHEV extends Vehicle {
             + ", " + super.getModel() + ",  " + super.getPercentatge()
             + "%, " + super.getAutonomia() + " km, " + super.informacioEstat()
             + ", " + super.getUbicacio().toString()
-            + this.getCapacitatBateria() + " kWh, " + this.consumCombustible()
+            + ", " + this.getCapacitatBateria() + " kWh, " + this.consumCombustible + " l/100km"
             + "}";
     }
 

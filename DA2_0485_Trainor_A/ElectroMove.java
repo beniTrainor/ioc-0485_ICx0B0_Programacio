@@ -7,24 +7,26 @@ public class ElectroMove {
 		int opcio;
 
 		// Creació del gestor de vehicles amb capacitat per a MAX_V elements
-		GestorVehicles gestorV = // PENDENT
+		GestorVehicles gestorV = new GestorVehicles(MAX_V);
 
-		// Creació del gestor de vehicles amb capacitat per a MAX_PC elements
-		GestorPuntsCarrega gestorPC = // PENDENT
+		// Creació del gestor de ~vehicles~ punts de carrega amb capacitat per a MAX_PC elements
+		GestorPuntsCarrega gestorPC = new GestorPuntsCarrega(MAX_PC);
+
 		// inicialitzar les dades
-		// PENDENT
+		inicialitzar(gestorV, gestorPC);
 
 		do {
 			opcio = menu();
 			switch (opcio) {
 				case 1:
-					// PENDENT
+					System.out.println(gestorV.obtenirLlistat());
 					break;
 				case 2:
-					// PENDENT
+					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.BEV));
+					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.PHEV));
 					break;
 				case 3:
-					// PENDENT
+					System.out.println(gestorV.obtenirLlistatPerMarques());
 					break;
 				case 4:
 					// PENDENT
@@ -75,7 +77,16 @@ public class ElectroMove {
 				1.3);
 
 		// Afegir els 10 vehicles al gestor
-                // PENDENT
+		gestorV.afegir(bev1);
+		gestorV.afegir(bev2);
+		gestorV.afegir(bev3);
+		gestorV.afegir(bev4);
+		gestorV.afegir(bev5);
+		gestorV.afegir(phev1);
+		gestorV.afegir(phev2);
+		gestorV.afegir(phev3);
+		gestorV.afegir(phev4);
+		gestorV.afegir(phev5);
 
 		// Creació dels 5 punts de càrrega
 		PuntCarrega pc1 = new PuntCarrega("BCN-001", new Coordenades(41.4750, 2.1800),

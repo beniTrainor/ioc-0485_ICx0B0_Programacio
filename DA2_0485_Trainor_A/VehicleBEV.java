@@ -6,8 +6,9 @@ public class VehicleBEV extends Vehicle {
 
 
     // constructor 
-    public VehicleBEV(double tempsCarrega, int tipusConnector) {
-        super();
+    public VehicleBEV(String matricula, String marca, String model, int autonomia, Coordenades ubicacio,
+        double tempsCarrega, int tipusConnector) {
+        super(matricula, marca, model, autonomia, ubicacio);
         this.tempsCarrega = tempsCarrega;
         this.tipusConnector = tipusConnector;
     }
@@ -29,11 +30,11 @@ public class VehicleBEV extends Vehicle {
     // mètode instància
     public String informacioConnector() {
         String connector;
-        switch (this.connector) {
-            case TYPE2:
+        switch (this.tipusConnector) {
+            case PuntCarrega.TYPE2:
                 connector = "TYPE2";
                 break;
-            case CCS:
+            case PuntCarrega.CCS:
                 connector = "CCS";
                 break;
             default:
@@ -49,7 +50,7 @@ public class VehicleBEV extends Vehicle {
             + ", " + super.getModel() + ",  " + super.getPercentatge()
             + "%, " + super.getAutonomia() + " km, " + super.informacioEstat()
             + ", " + super.getUbicacio().toString()
-            + this.getTempsCarrega() + ", " + this.informacioConnector()
+            + ", " + this.getTempsCarrega() + " hores, " + this.informacioConnector()
             + "}";
     }
 }
