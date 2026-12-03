@@ -34,7 +34,7 @@ public class ElectroMove {
 					System.out.println(gestorPC.obtenirLlistat());
 					break;
 				case 5:
-					// PENDENT
+					posarEnCarrega(gestorV, gestorPC);
 					break;
 				case 6:
 					// PENDENT
@@ -130,7 +130,21 @@ public class ElectroMove {
 
 
 	public static void posarEnCarrega(GestorVehicles gestorV, GestorPuntsCarrega gestorPC) {
-	        // PENDENT
+		System.out.print("Introdueix matrícula vehicle: ");
+		String matricula = InputUtils.readLine();
+		Vehicle vehicleTrobat = gestorV.getVehicle(matricula);
+		if (vehicleTrobat != null) {
+			Coordenades ubicacioVehicleTrobat = vehicleTrobat.getUbicacio();
+			PuntCarrega pcMesProxim = gestorPC.getPuntCarregaLliureMesProxim(ubicacioVehicleTrobat);
+			if (pcMesProxim != null) {
+				vehicleTrobat.carregar();
+				pcMesProxim.setEstat(PuntCarrega.OCUPAT);
+			} else {
+				System.out.println("No hi ha cap punt de càrrega lliure.");
+			}
+		} else {
+			System.out.println("La matrícula del vehicle no existeix");
+		}
 	}
 
 	public static void altaVehicle(GestorVehicles gestorV) {
