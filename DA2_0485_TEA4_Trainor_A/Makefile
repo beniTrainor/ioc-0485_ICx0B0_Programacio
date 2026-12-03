@@ -17,7 +17,7 @@ MAIN	:= ElectroMove
 
 $(NAME): $(SRC) $(ODT)
 	$(ODT_TO_PDF) $(ODT)
-	zip -r $(NAME).zip $(SRC) $(PDF)
+	zip -r $(NAME).zip $(SRC)
 
 all: $(NAME)
 
