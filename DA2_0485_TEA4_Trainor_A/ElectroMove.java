@@ -101,11 +101,11 @@ public class ElectroMove {
 				50.0, PuntCarrega.TYPE2);
 
 		// Afegir els 5 punts de càrrega al gestor
-                gestorPC.afegir(pc1);
-                gestorPC.afegir(pc2);
-                gestorPC.afegir(pc3);
-                gestorPC.afegir(pc4);
-                gestorPC.afegir(pc5);
+		gestorPC.afegir(pc1);
+		gestorPC.afegir(pc2);
+		gestorPC.afegir(pc3);
+		gestorPC.afegir(pc4);
+		gestorPC.afegir(pc5);
 	}
 
 	public static int menu() {
