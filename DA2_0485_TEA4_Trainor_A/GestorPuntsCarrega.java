@@ -10,15 +10,15 @@ public class GestorPuntsCarrega {
 
     // Afegeix un punt de càrrega al gestor si hi ha espai. Retorna cert si l'ha afegit i fals en cas contrari. 
     public boolean afegir(PuntCarrega puntCarrega) {
-        int indexLliure = -1;
+        boolean haAfegit = false;
         for (int i = 0; i < this.totalPuntsCarrega; i++) {
             if (puntsCarrega[i] == null) {
                 puntsCarrega[i] = puntCarrega;
-                indexLliure = i;
+                haAfegit = true;
                 break;
             }
         }
-        return indexLliure != -1;
+        return haAfegit;
     }
 
     // Retorna un cadena de caràcters amb la informació de tots els punts de càrrega
