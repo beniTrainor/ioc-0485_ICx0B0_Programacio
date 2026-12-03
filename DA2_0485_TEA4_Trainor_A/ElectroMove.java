@@ -22,7 +22,9 @@ public class ElectroMove {
 					System.out.println(gestorV.obtenirLlistat());
 					break;
 				case 2:
+					System.out.println("Llista de vehicles 100% elèctrics:\n");
 					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.BEV));
+					System.out.println("Llista de vehicles híbrids endollables:\n");
 					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.PHEV));
 					break;
 				case 3:
