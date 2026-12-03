@@ -18,7 +18,7 @@ public class GestorVehicles {
     public Vehicle getVehicle(String matricula) {
         Vehicle vehicleTrobat = null;
         for (int i = 0; i < this.totalVehicles; i++) {
-            if (vehicles[i].getMatricula() == matricula) {
+            if (vehicles[i].getMatricula().equals(matricula)) {
                 vehicleTrobat = vehicles[i];
                 break;
             }
@@ -33,7 +33,7 @@ public class GestorVehicles {
             if (vehicles[i] == null) {
                 vehicles[i] = vehicle;
                 haAfegit = true;
-                totalVehicles++;
+                this.totalVehicles++;
                 break;
             }
         }

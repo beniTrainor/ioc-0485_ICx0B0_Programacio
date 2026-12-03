@@ -15,7 +15,7 @@ public class GestorPuntsCarrega {
             if (puntsCarrega[i] == null) {
                 puntsCarrega[i] = puntCarrega;
                 haAfegit = true;
-                totalPuntsCarrega++;
+                this.totalPuntsCarrega++;
                 break;
             }
         }
@@ -40,11 +40,9 @@ public class GestorPuntsCarrega {
         double distanciaMinima = Double.MAX_VALUE;
         for (int i = 0; i < this.totalPuntsCarrega; i++) {
             double distancia = puntsCarrega[i].getUbicacio().distancia(c);
-            if (distancia < distanciaMinima) {
+            if (distancia < distanciaMinima && puntsCarrega[i].getEstat() == PuntCarrega.DISPONIBLE) {
                 distanciaMinima = distancia;
-                if (puntsCarrega[i].getEstat() == PuntCarrega.DISPONIBLE) {
-                    pcMesProxim = puntsCarrega[i];
-                }
+                pcMesProxim = puntsCarrega[i];
             }
         }
         return pcMesProxim;

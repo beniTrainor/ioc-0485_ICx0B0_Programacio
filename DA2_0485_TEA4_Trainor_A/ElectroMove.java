@@ -132,6 +132,7 @@ public class ElectroMove {
 	public static void posarEnCarrega(GestorVehicles gestorV, GestorPuntsCarrega gestorPC) {
 		System.out.print("Introdueix matrícula vehicle: ");
 		String matricula = InputUtils.readLine();
+		System.out.println();
 		Vehicle vehicleTrobat = gestorV.getVehicle(matricula);
 		if (vehicleTrobat != null) {
 			Coordenades ubicacioVehicleTrobat = vehicleTrobat.getUbicacio();
@@ -139,6 +140,7 @@ public class ElectroMove {
 			if (pcMesProxim != null) {
 				vehicleTrobat.carregar();
 				pcMesProxim.setEstat(PuntCarrega.OCUPAT);
+				System.out.println("El vehicle s'està carregant al punt de càrrega " + pcMesProxim.getIdentificador());
 			} else {
 				System.out.println("No hi ha cap punt de càrrega lliure.");
 			}
