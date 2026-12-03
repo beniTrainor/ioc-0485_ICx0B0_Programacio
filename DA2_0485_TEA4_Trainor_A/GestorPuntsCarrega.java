@@ -36,7 +36,18 @@ public class GestorPuntsCarrega {
     // Retorna el punt de càrrega lliure més pròxim a lea coordenades passades per
     // paràmetre. Si no hi ha cap punt lliure retornar null
     public PuntCarrega getPuntCarregaLliureMesProxim(Coordenades c) {
-        return this.puntsCarrega[0];
+        PuntCarrega pcMesProxim = null;
+        double distanciaMinima = Double.MAX_VALUE;
+        for (int i = 0; i < this.totalPuntsCarrega; i++) {
+            double distancia = puntsCarrega[i].getUbicacio().distancia(c);
+            if (distancia < distanciaMinima) {
+                distanciaMinima = distancia;
+                if (puntsCarrega[i].getEstat() == PuntCarrega.DISPONIBLE) {
+                    pcMesProxim = puntsCarrega[i];
+                }
+            }
+        }
+        return pcMesProxim;
     }
 
 }
