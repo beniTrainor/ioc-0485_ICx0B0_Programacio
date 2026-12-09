@@ -10,6 +10,18 @@ public class Persona {
         this.adreca = adreca;
     }
 
+    public Persona (String nom) {
+        this(nom, 20, "Carrer Desconegut, s/n");
+    }
+
+    public Persona (String nom, int edat) {
+        this(nom, edat, "Carrer Desconegut, s/n");
+    }
+
+    public Persona (String nom, String adreca) {
+        this(nom, 20, adreca);
+    }
+
     public void setEdat(int edat) {
         this.edat = edat;
     }
@@ -35,15 +47,14 @@ public class Persona {
     }
 
     public static void main(String args[]) {
-        Persona p1 = new Persona("Joan", 21, "C/Major,20");
+        Persona p1 = new Persona("Joan", "C/Major,20");
         System.out.println(p1.presentacio());
         p1.setEdat(25);
         System.out.println(p1.presentacio());
 
-        Persona p2 = new Persona("Maria", 19, "C/de Dalt,113");
+        Persona p2 = new Persona("Maria", 19);
         System.out.println(p2.presentacio());
         p2.setAdreca("Av.Diagonal,444");
-        p2.setEdat(p2.getEdat()+1);
         System.out.println(p2.presentacio());
     }
 }
