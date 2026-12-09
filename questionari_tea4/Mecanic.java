@@ -9,8 +9,9 @@ public class Mecanic extends Treballador {
     this.especialitat = especialitat;
   }
 
-  public String dadesMecanic() {
-    return this.dadesTreballador() +  " - Especialitat: " + this.especialitat;
+  @Override
+  public String mostrarDades() {
+    return super.mostrarDades() +  " - Especialitat: " + this.especialitat;
   }
 
   public static void main(String[] args) {
