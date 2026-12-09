@@ -22,7 +22,7 @@ class Producte {
             importTotal += cistella[i].preuUnitari * cistella[i].quantitat;
         }
 
-        System.out.println("El preu total de la cistella és: " + Float.toString(importTotal));
+        System.out.println("El preu total de la cistella és: " + String.format("%.2f", importTotal).replace(".", ","));
         System.out.println("El nom del producte més car és: " + nomProducteMesCar);
     }
 }
