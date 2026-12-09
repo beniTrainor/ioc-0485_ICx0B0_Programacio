@@ -14,4 +14,17 @@ public class Calculadora {
 
         return Integer.toString(result);
     }    
+
+    public void usarCalculadora() {
+        int operador1 = scan.nextInt();
+        int operador2 = scan.nextInt();
+        String operacio = scan.nextLine().trim();
+        Calculadora calculadora = new Calculadora(operador1, operador2, operacio);
+        System.out.println(calculadora.resultat());
+    }
+
+    public static void main(String[] args) {
+	Calculadora c = new Calculadora(1, 1, "+");
+	c.usarCalculadora();
+    }
 }
