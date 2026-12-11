@@ -145,7 +145,7 @@ public class GestorVehicles {
     private int obtenirTotalPerMarcaYTipus(String marca, int tipus) {
         int total = 0;
         for (int i = 0; i < this.totalVehicles; i++) {
-            if (vehicles[i] != null && vehicles[i].getMarca() == marca &&
+            if (vehicles[i] != null && vehicles[i].getMarca().equals(marca) &&
                 ((tipus == BEV && vehicles[i] instanceof VehicleBEV) ||
                 (tipus == PHEV && vehicles[i] instanceof VehiclePHEV))) {
                 total++;
